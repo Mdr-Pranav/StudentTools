@@ -2,105 +2,116 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CGPA Calculator</title>
-    <link rel=icon type="image/x-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAASBJREFUWEftmLFKA0EQhr8ftNdeSKOtkNa8jkEhD6G+gyAEfBt7i9QhnUh8g1hMOLg7ZE2yu2SEu3On25vZf/75Z5ZjV3TM1DE+9IOQmV0Bc2ACnDqr+A28AVNJyxD7l0JmNgLegXNnIiHcF3At6fOnYxehGfD8x2Qa+DtJVSda20XoEXioI54kVWs3M7OD+IWQm0IBUG4L29YXQnukKwrFZuofKBSTINXvdspSE8bihktoX2Ve3xtlk/9lXondWtY5QrFhDf25BWS3rBBqFMiV2is+u2Veicspiw2/m0KxRKn+QRC6B15SKz4yLumieAEsgLMjk8W2r4GxpI+DN9fKaWaXwCtwA5zEkDP9m/qx4VbSKtzbj+eYzIpdwzun0BZI1Zs0b+UWAgAAAABJRU5ErkJggg=="/>
-
-    <!-- Including required CSS and JavaScripts -->
-    <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f5fa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11121c" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>CGPA Calculator · Student Toolz</title>
     <link rel="stylesheet" href="CSS/common.css">
-    <script src="Javascript/cgpa.js"></script>
+    <script src="Javascript/common.js" defer></script>
+    <script src="Javascript/swipe.js" defer></script>
+    <script src="Javascript/cgpa.js" defer></script>
 </head>
 
 <body>
-    <div class="cursor-glow"></div>
-    <div class="header">
-        <div class="header-left">
-            <h3 style="color:white; font-weight: 500;">CGPA Calculator</h3>
-        </div>
-        <div class="header-right">
-            <button onclick="resetCookies()">Reset</button>
-        </div>
-    </div>
-    
-    <div class="container">
-        <h1 class="page-title">CGPA
-        <span class="info-icon"><box-icon name='info-circle'></box-icon>
-            <span class="tooltip-text">Enter SGPA and credits for each semester.</span>
-        </span>
-        </h1>
+    <header class="topbar">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>Student Toolz</a>
+        <a class="topbar-link" href="how-to-use.html#cgpa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>How to Use</a>
+    </header>
 
-        <div class="input-group">
-            <label for="semesterCount">Number of Semesters:</label>
-            <input type="number" id="semesterCount" min="1" max="10" placeholder="1-10" inputmode="numeric">
+    <main class="wide xwide">
+        <div class="page-head">
+            <h1 class="page-title">CGPA Calculator</h1>
+            <p class="page-lead">Enter each semester's SGPA and its total credits. Your CGPA is weighted by credits.</p>
         </div>
 
-        <div class="button-container">
-            <button onclick="loadInputFields()">Submit</button>
-            <div id="inputContainer"></div>
-            <button onclick="calculateCGPA()">Calculate CGPA</button>
-            <p id="cgpa"><strong>Your result will appear here</strong></p>
+        <div class="cgpa-layout" data-swipe>
+        <form id="cgpaForm" class="card stack cgpa-main" novalidate aria-labelledby="semestersHeading" data-swipe-label="Semesters">
+            <h2 class="section-title" id="semestersHeading">Your Semesters</h2>
+            <div class="field">
+                <label for="semesterCount">Number of semesters</label>
+                <input type="number" id="semesterCount" inputmode="numeric" min="1" max="12" step="1" placeholder="1–12" aria-describedby="semesterCount-error">
+                <p class="error" id="semesterCount-error"></p>
+            </div>
+
+            <div id="rows" class="rows"></div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-primary btn-block">Calculate CGPA</button>
+                <button type="button" id="clearSaved" class="btn btn-quiet">Clear Saved Grades</button>
+            </div>
+
+            <div id="result" class="result is-empty" aria-live="polite">
+                <span class="result-detail">Your CGPA will appear here.</span>
+            </div>
+        </form>
+
+        <div class="cgpa-side">
+        <form id="targetForm" class="card stack" data-swipe-label="Target" novalidate aria-labelledby="targetHeading">
+            <div>
+                <h2 class="section-title" id="targetHeading">Target CGPA</h2>
+                <p class="hint">Find the SGPA you need next semester to reach a CGPA goal, based on your semesters.</p>
+            </div>
+
+            <div class="row-fields">
+                <div class="field">
+                    <label for="targetCgpa">Target CGPA</label>
+                    <input type="number" id="targetCgpa" inputmode="decimal" min="0" max="10" step="0.01" placeholder="e.g. 8.0" aria-describedby="targetCgpa-error">
+                    <p class="error" id="targetCgpa-error"></p>
+                </div>
+                <div class="field">
+                    <label for="nextCredits">Next semester’s credits</label>
+                    <input type="number" id="nextCredits" inputmode="numeric" min="1" max="80" step="1" placeholder="e.g. 22" aria-describedby="nextCredits-error">
+                    <p class="error" id="nextCredits-error"></p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-primary btn-block">Calculate Required SGPA</button>
+            </div>
+
+            <div id="targetResult" class="result is-empty" aria-live="polite">
+                <span class="result-detail">The SGPA you need will appear here.</span>
+            </div>
+        </form>
+
+        <section class="card stack" aria-labelledby="percentHeading" data-swipe-label="Percentage">
+            <div>
+                <h2 class="section-title" id="percentHeading">Convert to Percentage</h2>
+                <p class="hint">Forms often ask for a percentage. Formulas differ between universities, so check which one yours uses.</p>
+            </div>
+
+            <div class="row-fields">
+                <div class="field">
+                    <label for="convertCgpa">CGPA</label>
+                    <input type="number" id="convertCgpa" inputmode="decimal" min="0" max="10" step="0.01" placeholder="e.g. 8.42" aria-describedby="convertCgpa-error">
+                    <p class="error" id="convertCgpa-error"></p>
+                </div>
+                <div class="field">
+                    <label for="formula">Formula</label>
+                    <select id="formula">
+                        <option value="x9.5">CGPA × 9.5</option>
+                        <option value="x10">CGPA × 10</option>
+                        <option value="m0.75">(CGPA − 0.75) × 10</option>
+                        <option value="m0.5">(CGPA − 0.5) × 10</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="percentResult" class="result is-empty" aria-live="polite">
+                <span class="result-detail">Enter a CGPA to convert it.</span>
+            </div>
+        </section>
         </div>
-    </div>
+        </div>
+    </main>
 
-    <!-- Modern Navigation Bar -->
-    <div class="nav-container">
-        <a href="index.html" class="nav-item">Home</a>
-        <a href="sgpa-calc.html" class="nav-item">SGPA</a>
-        <a href="cgpa-calculator.html" class="nav-item active">CGPA</a>
-        <a href="attendance-calculator.html" class="nav-item">Attendance</a>
-        <a href="pdf.html" class="nav-item">PDF</a>
-    </div>
-
-    <script>
-        // Handle info icon for mobile devices
-        document.addEventListener('DOMContentLoaded', function() {
-            const infoIcon = document.querySelector('.info-icon');
-            
-            // For mobile devices
-            if (window.matchMedia('(hover: none)').matches) {
-                infoIcon.addEventListener('touchstart', function(e) {
-                    e.preventDefault();
-                    this.classList.toggle('active');
-                });
-
-                // Close tooltip when tapping outside
-                document.addEventListener('touchstart', function(e) {
-                    if (!infoIcon.contains(e.target)) {
-                        infoIcon.classList.remove('active');
-                    }
-                });
-            }
-            
-            // Handle active state for navigation
-            const navItems = document.querySelectorAll('.nav-item');
-            navItems.forEach(item => {
-                item.addEventListener('click', function() {
-                    navItems.forEach(i => i.classList.remove('active'));
-                    this.classList.add('active');
-                });
-            });
-            
-            // Mouse cursor glow effect
-            const cursorGlow = document.querySelector('.cursor-glow');
-            
-            // Track mouse movement
-            document.addEventListener('mousemove', function(e) {
-                // Update CSS variables for the cursor position
-                cursorGlow.style.setProperty('--x', e.clientX + 'px');
-                cursorGlow.style.setProperty('--y', e.clientY + 'px');
-            });
-            
-            // For mobile - use touch position
-            document.addEventListener('touchmove', function(e) {
-                if (e.touches.length > 0) {
-                    // Update CSS variables based on the first touch point
-                    cursorGlow.style.setProperty('--x', e.touches[0].clientX + 'px');
-                    cursorGlow.style.setProperty('--y', e.touches[0].clientY + 'px');
-                }
-            });
-        });
-    </script>
+    <nav class="tabbar" aria-label="Tools">
+        <a href="index.html">Home</a>
+        <a href="sgpa-calc.html">SGPA</a>
+        <a href="cgpa-calculator.html" aria-current="page">CGPA</a>
+        <a href="attendance-calculator.html">Attendance</a>
+        <a href="pdf.html">PDF</a>
+    </nav>
 </body>
-
 </html>

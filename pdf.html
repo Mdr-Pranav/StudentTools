@@ -2,124 +2,79 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PDF-Combiner</title>
-    <link rel=icon type="image/x-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAASBJREFUWEftmLFKA0EQhr8ftNdeSKOtkNa8jkEhD6G+gyAEfBt7i9QhnUh8g1hMOLg7ZE2yu2SEu3On25vZf/75Z5ZjV3TM1DE+9IOQmV0Bc2ACnDqr+A28AVNJyxD7l0JmNgLegXNnIiHcF3At6fOnYxehGfD8x2Qa+DtJVSda20XoEXioI54kVWs3M7OD+IWQm0IBUG4L29YXQnukKwrFZuofKBSTINXvdspSE8bihktoX2Ve3xtlk/9lXondWtY5QrFhDf25BWS3rBBqFMiV2is+u2Veicspiw2/m0KxRKn+QRC6B15SKz4yLumieAEsgLMjk8W2r4GxpI+DN9fKaWaXwCtwA5zEkDP9m/qx4VbSKtzbj+eYzIpdwzun0BZI1Zs0b+UWAgAAAABJRU5ErkJggg=="/>
-    <!-- <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f5fa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11121c" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>PDF Combiner · Student Toolz</title>
     <link rel="stylesheet" href="CSS/common.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+    <script src="Javascript/common.js" defer></script>
+    <script src="Javascript/swipe.js" defer></script>
+    <script src="Javascript/pdf.js" defer></script>
 </head>
 
 <body>
-    <div class="cursor-glow"></div>
-    <div class="header">
-        <div class="header-left">
-            <h3 style="color:white; font-weight: 500;">PDF Combiner</h3>
+    <header class="topbar">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>Student Toolz</a>
+        <a class="topbar-link" href="how-to-use.html#pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>How to Use</a>
+    </header>
+
+    <main class="wide xwide">
+        <div class="page-head">
+            <h1 class="page-title">PDF Combiner</h1>
+            <p class="page-lead">Merge several PDFs into one file, in the order you select them. Your files are processed on this device and never uploaded.</p>
         </div>
-    </div>
-    
-    <div class="container">
-        <h1 class="page-title">PDF Combiner</h1>
-        
-        <div class="input-group">
-            <label for="fileInput">Select PDFs:</label>
-            <input type="file" id="fileInput" multiple accept="application/pdf">
-        </div>
-        
-        <div class="input-group">
-            <label for="fileName">Output Filename:</label>
-            <input type="text" id="fileName" placeholder="Enter file name">
-        </div>
-        
-        <button onclick="combinePDFs()">Combine PDFs</button>
-        
-        <div id="output" style="margin-top: 20px;"><strong>Your file will appear here</strong></div>
-    </div>
 
-    <!-- Modern Navigation Bar -->
-    <div class="nav-container">
-        <a href="index.html" class="nav-item">Home</a>
-        <a href="sgpa-calc.html" class="nav-item">SGPA</a>
-        <a href="cgpa-calculator.html" class="nav-item">CGPA</a>
-        <a href="attendance-calculator.html" class="nav-item">Attendance</a>
-        <a href="pdf.html" class="nav-item active">PDF</a>
-    </div>
+        <form id="pdfForm" class="pdf-layout" data-swipe novalidate>
+            <section class="card stack pdf-files" aria-labelledby="filesHeading" data-swipe-label="Files">
+                <h2 class="section-title" id="filesHeading">Your Files</h2>
+                <div class="field">
+                    <label for="fileInput">PDF files</label>
+                    <input type="file" id="fileInput" multiple accept="application/pdf,.pdf" aria-describedby="fileInput-hint fileInput-error">
+                    <p class="hint" id="fileInput-hint">Select two or more. You can pick several at once.</p>
+                    <p class="error" id="fileInput-error"></p>
+                </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Mouse cursor glow effect
-            const cursorGlow = document.querySelector('.cursor-glow');
-            
-            // Track mouse movement
-            document.addEventListener('mousemove', function(e) {
-                // Update CSS variables for the cursor position
-                cursorGlow.style.setProperty('--x', e.clientX + 'px');
-                cursorGlow.style.setProperty('--y', e.clientY + 'px');
-            });
-            
-            // For mobile - use touch position
-            document.addEventListener('touchmove', function(e) {
-                if (e.touches.length > 0) {
-                    // Update CSS variables based on the first touch point
-                    cursorGlow.style.setProperty('--x', e.touches[0].clientX + 'px');
-                    cursorGlow.style.setProperty('--y', e.touches[0].clientY + 'px');
-                }
-            });
-            
-            // Handle active state for navigation
-            const navItems = document.querySelectorAll('.nav-item');
-            navItems.forEach(item => {
-                item.addEventListener('click', function() {
-                    navItems.forEach(i => i.classList.remove('active'));
-                    this.classList.add('active');
-                });
-            });
-        });
-        
-        async function combinePDFs() {
-            const input = document.getElementById("fileInput");
-            const fileNameInput = document.getElementById("fileName");
-            const files = input.files;
-            const fileName = fileNameInput.value.trim() || "merged";
+                <ol id="fileList" class="file-list" aria-label="Selected files"></ol>
+            </section>
 
-            if (files.length === 0) {
-                document.getElementById("output").textContent = "No PDF files selected.";
-                return;
-            }
+            <div class="pdf-side">
+                <section class="card stack pdf-combine" aria-labelledby="combineHeading" data-swipe-label="Combine">
+                    <h2 class="section-title" id="combineHeading">Combine</h2>
+                    <div class="field">
+                        <label for="fileName">File name</label>
+                        <input type="text" id="fileName" placeholder="merged" autocomplete="off" spellcheck="false" aria-describedby="fileName-hint">
+                        <p class="hint" id="fileName-hint">“.pdf” is added for you.</p>
+                    </div>
 
-            // Show loading message
-            document.getElementById("output").textContent = "Processing... Please wait.";
+                    <div class="actions">
+                        <button type="submit" id="combineBtn" class="btn btn-primary btn-block">Combine PDFs</button>
+                    </div>
 
-            try {
-                const pdfDoc = await PDFLib.PDFDocument.create();
-                for (const file of files) {
-                    const arrayBuffer = await file.arrayBuffer();
-                    const loadedPdf = await PDFLib.PDFDocument.load(arrayBuffer);
-                    const copiedPages = await pdfDoc.copyPages(loadedPdf, loadedPdf.getPageIndices());
-                    copiedPages.forEach((page) => pdfDoc.addPage(page));
-                }
+                    <div id="output" class="result is-empty" aria-live="polite">
+                        <span class="result-detail">Your combined file will appear here.</span>
+                    </div>
+                </section>
 
-                const mergedPdf = await pdfDoc.save();
+                <section class="card stack pdf-notes" aria-labelledby="notesHeading" data-swipe-label="Good to Know">
+                    <h2 class="section-title" id="notesHeading">Good to Know</h2>
+                    <ul class="note-list">
+                        <li><strong>Order:</strong> pages are added in the order the files appear in the list.</li>
+                        <li><strong>Private:</strong> everything happens in your browser. Nothing is uploaded.</li>
+                        <li><strong>PDFs only:</strong> password-protected files can’t be combined.</li>
+                    </ul>
+                </section>
+            </div>
+        </form>
+    </main>
 
-                const blob = new Blob([mergedPdf], { type: "application/pdf" });
-                const url = URL.createObjectURL(blob);
-
-                const a = document.createElement("a");
-                a.href = url;
-                a.download = `${fileName}.pdf`;
-                a.textContent = `Download ${fileName}.pdf`;
-                a.className = "btn";
-                a.style.display = "inline-block";
-                a.style.margin = "20px 0";
-
-                const outputDiv = document.getElementById("output");
-                outputDiv.textContent = "";
-                outputDiv.appendChild(a);
-            } catch (error) {
-                document.getElementById("output").textContent = "Error: " + error.message;
-            }
-        }
-    </script>
+    <nav class="tabbar" aria-label="Tools">
+        <a href="index.html">Home</a>
+        <a href="sgpa-calc.html">SGPA</a>
+        <a href="cgpa-calculator.html">CGPA</a>
+        <a href="attendance-calculator.html">Attendance</a>
+        <a href="pdf.html" aria-current="page">PDF</a>
+    </nav>
 </body>
-
 </html>

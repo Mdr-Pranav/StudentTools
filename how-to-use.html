@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Short animated walkthroughs of each Student Toolz calculator: attendance, SGPA, CGPA, and the PDF combiner.">
+    <meta name="theme-color" content="#f4f5fa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11121c" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>How to Use · Student Toolz</title>
+    <link rel="stylesheet" href="CSS/common.css">
+    <link rel="stylesheet" href="CSS/demo.css">
+    <script src="Javascript/demo.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>Student Toolz</a>
+        <a class="topbar-link" href="how-to-use.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>How to Use</a>
+    </header>
+
+    <main class="wide">
+        <div class="page-head">
+            <h1 class="page-title">How to Use</h1>
+            <p class="page-lead">A short walkthrough of each tool. Tap any step to jump to it.</p>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Tools">
+            <button type="button" role="tab" id="tab-attendance" aria-controls="panel-attendance" aria-selected="true">Attendance</button>
+            <button type="button" role="tab" id="tab-sgpa" aria-controls="panel-sgpa" aria-selected="false" tabindex="-1">SGPA</button>
+            <button type="button" role="tab" id="tab-cgpa" aria-controls="panel-cgpa" aria-selected="false" tabindex="-1">CGPA</button>
+            <button type="button" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1">PDF</button>
+        </div>
+
+        <!-- Attendance -->
+        <section id="panel-attendance" role="tabpanel" aria-labelledby="tab-attendance" data-panel="attendance">
+            <div class="demo" data-demo="attendance">
+                <div>
+                    <div class="demo-stage" aria-hidden="true" inert>
+                        <div class="m-screen">
+                            <div class="m-scroll">
+                                <p class="m-title">Attendance</p>
+                                <div class="m-card" data-t="addform">
+                                    <p class="m-card-title">Add a Subject</p>
+                                    <div><span class="m-label">Subject name</span><span class="m-input" data-t="name" data-ph="e.g. Physics"></span></div>
+                                    <div class="m-grid">
+                                        <div><span class="m-label">Attended</span><span class="m-input" data-t="att" data-ph="0"></span></div>
+                                        <div><span class="m-label">Total</span><span class="m-input" data-t="tot" data-ph="0"></span></div>
+                                    </div>
+                                    <span class="btn btn-secondary" data-t="add">Add Subject</span>
+                                </div>
+                                <ul class="subject-list m-subject m-appear" data-t="subject">
+                                    <li class="subject">
+                                        <div class="subject-top">
+                                            <p class="subject-name">Physics</p>
+                                            <span class="subject-meta" data-t="count"></span>
+                                            <span class="subject-pct" data-t="pct"></span>
+                                        </div>
+                                        <div class="meter"><span class="m-fill" data-t="fill"></span><span class="meter-mark" style="left: 75%"></span></div>
+                                        <p class="subject-info"><span class="status" data-t="status"></span> <span class="subject-sep">·</span> <span class="subject-advice" data-t="advice"></span></p>
+                                        <div class="subject-actions">
+                                            <span class="btn btn-primary" data-t="attended"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Attended</span></span>
+                                            <span class="btn btn-secondary" data-t="missed"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span>Missed</span></span>
+                                            <span class="btn btn-quiet btn-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5l3 3L7 16H4v-3z"/></svg></span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="demo-caption demo-caption-mobile" data-demo-caption></p>
+                    <div class="demo-controls">
+                        <button type="button" class="btn btn-secondary btn-small" data-demo-toggle>Play</button>
+                        <button type="button" class="btn btn-quiet btn-small" data-demo-restart>Restart</button>
+                    </div>
+                </div>
+                <div>
+                    <ol class="demo-steps" aria-label="Steps"></ol>
+                    <a class="btn btn-primary demo-open" href="attendance-calculator.html">Open Attendance</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SGPA -->
+        <section id="panel-sgpa" role="tabpanel" aria-labelledby="tab-sgpa" data-panel="sgpa" hidden>
+            <div class="demo" data-demo="sgpa">
+                <div>
+                    <div class="demo-stage" aria-hidden="true" inert>
+                        <div class="m-screen">
+                            <div class="m-scroll">
+                                <p class="m-title">SGPA</p>
+                                <div class="m-card">
+                                    <div><span class="m-label">Number of subjects</span><span class="m-input" data-t="count" data-ph="1 to 12"></span></div>
+                                    <div class="m-grid-3 m-appear" data-t="row" style="--i: 0"><span class="m-row-label">Subject 1</span><span class="m-input m-select m-grade" data-t="g1"></span><span class="m-input m-select m-credit" data-t="c1"></span></div>
+                                    <div class="m-grid-3 m-appear" data-t="row" style="--i: 1"><span class="m-row-label">Subject 2</span><span class="m-input m-select m-grade" data-t="g2"></span><span class="m-input m-select m-credit" data-t="c2"></span></div>
+                                    <div class="m-grid-3 m-appear" data-t="row" style="--i: 2"><span class="m-row-label">Subject 3</span><span class="m-input m-select m-grade" data-t="g3"></span><span class="m-input m-select m-credit" data-t="c3"></span></div>
+                                    <span class="btn btn-primary" data-t="calc">Calculate SGPA</span>
+                                </div>
+                                <div class="m-result">
+                                    <p class="m-result-value" data-t="value">–</p>
+                                    <p class="m-result-label" data-t="label"></p>
+                                </div>
+                                <span class="btn btn-secondary m-appear" data-t="add">Add to CGPA</span>
+                            </div>
+                            <div class="m-toast is-off" data-t="toast">Added as Semester 3 <b>Undo</b></div>
+                        </div>
+                    </div>
+                    <p class="demo-caption demo-caption-mobile" data-demo-caption></p>
+                    <div class="demo-controls">
+                        <button type="button" class="btn btn-secondary btn-small" data-demo-toggle>Play</button>
+                        <button type="button" class="btn btn-quiet btn-small" data-demo-restart>Restart</button>
+                    </div>
+                </div>
+                <div>
+                    <ol class="demo-steps" aria-label="Steps"></ol>
+                    <a class="btn btn-primary demo-open" href="sgpa-calc.html">Open SGPA</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CGPA -->
+        <section id="panel-cgpa" role="tabpanel" aria-labelledby="tab-cgpa" data-panel="cgpa" hidden>
+            <div class="demo" data-demo="cgpa">
+                <div>
+                    <div class="demo-stage" aria-hidden="true" inert>
+                        <div class="m-screen">
+                            <div class="m-scroll">
+                                <p class="m-title">CGPA</p>
+                                <div class="m-card">
+                                    <div class="m-grid-3"><span class="m-row-label">Semester 1</span><span class="m-input" data-t="s1" data-ph="SGPA"></span><span class="m-input" data-t="c1" data-ph="Credits"></span></div>
+                                    <div class="m-grid-3"><span class="m-row-label">Semester 2</span><span class="m-input" data-t="s2" data-ph="SGPA"></span><span class="m-input" data-t="c2" data-ph="Credits"></span></div>
+                                    <span class="btn btn-primary" data-t="calc">Calculate CGPA</span>
+                                    <div class="m-result">
+                                        <p class="m-result-value" data-t="value">–</p>
+                                        <p class="m-result-label" data-t="label"></p>
+                                    </div>
+                                </div>
+                                <div class="m-card" data-t="targetcard">
+                                    <p class="m-card-title">Target CGPA</p>
+                                    <div class="m-grid">
+                                        <div><span class="m-label">Target CGPA</span><span class="m-input" data-t="target" data-ph="e.g. 9.00"></span></div>
+                                        <div><span class="m-label">Next credits</span><span class="m-input" data-t="next" data-ph="e.g. 22"></span></div>
+                                    </div>
+                                    <span class="btn btn-primary" data-t="calc2">Calculate Required SGPA</span>
+                                    <div class="m-result">
+                                        <p class="m-result-value" data-t="need">–</p>
+                                        <p class="m-result-label" data-t="needlabel"></p>
+                                    </div>
+                                </div>
+                                <div class="m-card" data-t="pctcard">
+                                    <p class="m-card-title">Convert to Percentage</p>
+                                    <div class="m-seg"><span data-t="x95">× 9.5</span><span data-t="x10">× 10</span><span data-t="m075">− 0.75</span></div>
+                                    <div class="m-result">
+                                        <p class="m-result-value" data-t="pct">–</p>
+                                        <p class="m-result-label">Percentage</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="demo-caption demo-caption-mobile" data-demo-caption></p>
+                    <div class="demo-controls">
+                        <button type="button" class="btn btn-secondary btn-small" data-demo-toggle>Play</button>
+                        <button type="button" class="btn btn-quiet btn-small" data-demo-restart>Restart</button>
+                    </div>
+                </div>
+                <div>
+                    <ol class="demo-steps" aria-label="Steps"></ol>
+                    <a class="btn btn-primary demo-open" href="cgpa-calculator.html">Open CGPA</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PDF -->
+        <section id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" data-panel="pdf" hidden>
+            <div class="demo" data-demo="pdf">
+                <div>
+                    <div class="demo-stage" aria-hidden="true" inert>
+                        <div class="m-screen">
+                            <div class="m-scroll">
+                                <p class="m-title">PDF Combiner</p>
+                                <div class="m-card">
+                                    <span class="btn btn-secondary" data-t="choose">Choose Files</span>
+                                    <div class="m-files" data-t="files">
+                                        <div class="m-file m-appear" data-t="file" style="--i: 0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span class="m-file-name">notes-unit-1.pdf</span><span class="m-file-size">1.2 MB</span></div>
+                                        <div class="m-file m-appear" data-t="file" style="--i: 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span class="m-file-name">notes-unit-2.pdf</span><span class="m-file-size">860 KB</span></div>
+                                        <div class="m-file m-appear" data-t="file" style="--i: 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span class="m-file-name">lab-record.pdf</span><span class="m-file-size">2.4 MB</span></div>
+                                    </div>
+                                    <div class="m-file m-merged m-appear" data-t="merged"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="m-file-name">combined.pdf</span><span class="m-file-size">4.4 MB</span></div>
+                                    <span class="btn btn-primary" data-t="combine">Combine PDFs</span>
+                                    <span class="btn btn-primary" data-t="download">Download combined.pdf</span>
+                                    <p class="m-done m-appear" data-t="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Saved to Downloads</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="demo-caption demo-caption-mobile" data-demo-caption></p>
+                    <div class="demo-controls">
+                        <button type="button" class="btn btn-secondary btn-small" data-demo-toggle>Play</button>
+                        <button type="button" class="btn btn-quiet btn-small" data-demo-restart>Restart</button>
+                    </div>
+                </div>
+                <div>
+                    <ol class="demo-steps" aria-label="Steps"></ol>
+                    <a class="btn btn-primary demo-open" href="pdf.html">Open PDF Combiner</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-section" aria-labelledby="faqTitle">
+            <div class="home-section-head">
+                <h2 class="home-section-title" id="faqTitle">Good to Know</h2>
+            </div>
+            <div class="faq">
+                <details class="card">
+                    <summary>Where is my data saved?</summary>
+                    <p>In this browser, on this device. There are no accounts and nothing is sent to a server. Clearing your browser data, or using another browser or phone, starts you fresh.</p>
+                </details>
+                <details class="card">
+                    <summary>What does “On the edge” mean?</summary>
+                    <p>You’re at or just above the minimum, so missing the very next class would take you below it. “At risk” means you’re already below, and the card tells you how many classes in a row you need to attend.</p>
+                </details>
+                <details class="card">
+                    <summary>Can I use a minimum other than 75%?</summary>
+                    <p>Yes. Change “Minimum attendance” on the Attendance page and every subject updates right away. If one subject needs a different minimum, like 80% for a lab, tap Edit on that subject and set its own minimum.</p>
+                </details>
+                <details class="card">
+                    <summary>How does the weekly timetable work?</summary>
+                    <p>Open “Weekly Timetable” on the Attendance page and add each day’s classes. The Today card then lists that day’s classes with Attended and Missed buttons, and tells you if skipping the rest of the day would put a subject at risk. Forgot to mark a day? Use the arrows to go back up to a week.</p>
+                </details>
+                <details class="card">
+                    <summary>Why does an F lower my SGPA?</summary>
+                    <p>Most 10-point systems count a failed subject’s credits at 0 points, so it pulls the average down. That’s how this calculator works too.</p>
+                </details>
+                <details class="card">
+                    <summary>Which percentage formula should I use?</summary>
+                    <p>It depends on your university. Many use CGPA × 9.5 and some use × 10. Check your grade card or your university’s rules, and pick the same formula on the CGPA page.</p>
+                </details>
+                <details class="card">
+                    <summary>Are my PDFs uploaded anywhere?</summary>
+                    <p>No. The files are combined inside your browser and never leave your device.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Tools">
+        <a href="index.html">Home</a>
+        <a href="sgpa-calc.html">SGPA</a>
+        <a href="cgpa-calculator.html">CGPA</a>
+        <a href="attendance-calculator.html">Attendance</a>
+        <a href="pdf.html">PDF</a>
+    </nav>
+</body>
+</html>

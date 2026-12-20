@@ -2,262 +2,140 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel=icon type="image/x-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAAbZJREFUWEft1zsvBUEUwPH/rXwCj1B4NEoSHYnCV1Dp9VpREFHcQuUDqDW+gFaCTqjQeCXiEb1EgXtk5mYyZnZmZ3blkp1mi53Hb8+ZzJxt0WOt1WMe/iVoEtgFPoFl4Con6rkRmgCOgUGFeAZmgetUVA7IxmhDFioVJGk6BAaU4k49R9XzBZhPSV8KyI7MAzCnIEfASE76yoJ8GDNCWagyoBBG7yFJWzIqFhSLyUbFgMpislAhUComGVUEysUkoXygqjClUS6QfejJpOPAbep1oMaNATfGHM7D0wb5roPQXou1ygVsth/XjL3QJSARsltdIFnnHJjWC9oLnQFTvww6BWZ8IMnzEtDXqW82DJgN7wcWgSFPrp6AfeDVem+mbBN462RkD7j3gczx5mATJBE8MGog3/4R1AJwYXTwzdntUrQ3fIN9aXXBTlTBpt/VAvqAbi0uYXc1ne53lf5aQcGvVPW1a1sEx6akLDhpAyo4DkJ7JRjdJmWh6P6pCMlJq/9IY2/z2H6PwLCrc1GE2sBq7Aol+20B62VBgl0DVgC5TKto8lO5A2z7JquqzqkC+z1HAwqF8guOaIQlieAikQAAAABJRU5ErkJggg=="/>
-    <title>Student Tools</title>
-    <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Free tools for college students: track attendance per subject, calculate SGPA and CGPA, find the SGPA you need, and combine PDFs. Everything runs in your browser.">
+    <meta name="theme-color" content="#f4f5fa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11121c" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Student Toolz</title>
     <link rel="stylesheet" href="CSS/common.css">
-    <style>
-        body {
-            padding-top: 80px;
-        }
-        
-        main {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        .page-title {
-            text-align: center;
-            margin-bottom: 10px;
-        }
-        
-        .welcome-text {
-            color: #b7c0ff;
-            font-size: 16px;
-            line-height: 1.6;
-            margin: 0 auto 30px;
-            text-align: center;
-            max-width: 600px;
-        }
-        
-        .tool-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            width: 100%;
-            margin: 0 auto;
-        }
-        
-        .tool-card {
-            background: rgba(30, 33, 58, 0.75);
-            border-radius: 15px;
-            padding: 25px;
-            text-align: left;
-            border: 1px solid rgba(85, 95, 175, 0.15);
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        
-        .tool-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            border-color: rgba(85, 95, 175, 0.3);
-        }
-        
-        .tool-card h3 {
-            color: #fff;
-            font-size: 20px;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .tool-card p {
-            color: #b7c0ff;
-            font-size: 14px;
-            line-height: 1.6;
-            margin: 0;
-        }
-        
-        .tool-card .btn {
-            margin: 0;
-            text-align: center;
-        }
-        
-        .tool-icon {
-            width: 24px;
-            height: 24px;
-            fill: #6d78ff;
-        }
-        
-        @media (max-width: 768px) {
-            body {
-                padding-top: 60px;
-            }
-            
-            .tool-cards {
-                grid-template-columns: 1fr;
-            }
-
-            .welcome-text {
-                font-size: 14px;
-                margin-bottom: 20px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="CSS/demo.css">
+    <script src="Javascript/demo.js" defer></script>
 </head>
 
 <body>
-    <div class="cursor-glow"></div>
-    <div class="header">
-        <div class="header-left">
-            <h3 style="color:white; font-weight: 500;">Student Tools</h3>
-        </div>
-        <div class="header-right">
-            <h3 id="daysRemaining">Loading...</h3>
-        </div>
-    </div>
-    
-    <main>
-        <h1 class="page-title">Welcome to Student Tools
-            <span class="info-icon"><box-icon name='info-circle'></box-icon>
-                <span class="tooltip-text">A collection of calculators and tools for students</span>
-            </span>
-        </h1>
-        <p class="welcome-text">A collection of essential tools designed to help students manage their academic journey more efficiently.</p>
-        
-        <div class="tool-cards">
-            <div class="tool-card">
-                <h3><box-icon name='calculator' class="tool-icon"></box-icon>SGPA Calculator
-                    <span class="info-icon"><box-icon name='info-circle'></box-icon>
-                        <span class="tooltip-text">Calculate your Semester Grade Point Average</span>
-                    </span>
-                </h3>
-                <p>Calculate your Semester Grade Point Average (SGPA) easily. Input your grades and credits for each subject to get your semester performance.</p>
-                <a href="sgpa-calc.html" class="btn">Calculate SGPA</a>
+    <header class="topbar">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>Student Toolz</a>
+        <a class="topbar-link" href="how-to-use.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>How to Use</a>
+    </header>
+
+    <main class="wide">
+        <section class="hero" aria-labelledby="heroTitle">
+            <div>
+                <span class="eyebrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Free · No sign-up · Stays on your device</span>
+                <h1 class="hero-title" id="heroTitle">Know exactly how many classes you can <span class="hl">still miss.</span></h1>
+                <p class="hero-lead">Track attendance for every subject, work out your SGPA and CGPA, see the grade you need next semester, and combine PDFs for assignments.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="attendance-calculator.html">Start Tracking Attendance</a>
+                    <a class="btn btn-secondary" href="how-to-use.html">See How It Works</a>
+                </div>
             </div>
-            
-            <div class="tool-card">
-                <h3><box-icon name='line-chart' class="tool-icon"></box-icon>CGPA Calculator
-                    <span class="info-icon"><box-icon name='info-circle'></box-icon>
-                        <span class="tooltip-text">Calculate your Cumulative Grade Point Average</span>
-                    </span>
-                </h3>
-                <p>Track your overall academic performance by calculating your Cumulative Grade Point Average (CGPA) across multiple semesters.</p>
-                <a href="cgpa-calculator.html" class="btn">Calculate CGPA</a>
+
+            <div class="hero-demo" data-demo="hero">
+                <div class="demo-stage" aria-hidden="true" inert>
+                    <ul class="subject-list m-subject" data-t="subject">
+                        <li class="subject">
+                            <div class="subject-top">
+                                <p class="subject-name">Physics</p>
+                                <span class="subject-meta" data-t="count">30/36</span>
+                                <span class="subject-pct" data-t="pct">83.3%</span>
+                            </div>
+                            <div class="meter"><span class="m-fill" data-t="fill"></span><span class="meter-mark" style="left: 75%"></span></div>
+                            <p class="subject-info"><span class="status" data-t="status"></span> <span class="subject-sep">·</span> <span class="subject-advice" data-t="advice"></span></p>
+                            <div class="subject-actions">
+                                <span class="btn btn-primary" data-t="attended"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Attended</span></span>
+                                <span class="btn btn-secondary" data-t="missed"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span>Missed</span></span>
+                                <span class="btn btn-quiet btn-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5l3 3L7 16H4v-3z"/></svg></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="demo-caption-row">
+                    <p class="demo-caption" data-demo-caption></p>
+                    <button type="button" class="btn btn-quiet btn-small" data-demo-toggle>Play</button>
+                </div>
             </div>
-            
-            <div class="tool-card">
-                <h3><box-icon name='time' class="tool-icon"></box-icon>Attendance Calculator
-                    <span class="info-icon"><box-icon name='info-circle'></box-icon>
-                        <span class="tooltip-text">Track and calculate your attendance percentage</span>
-                    </span>
-                </h3>
-                <p>Stay on top of your attendance requirements. Find out how many classes you can miss while maintaining your minimum attendance percentage.</p>
-                <a href="attendance-calculator.html" class="btn">Check Attendance</a>
+        </section>
+
+        <section class="home-section" aria-labelledby="toolsTitle">
+            <div class="home-section-head" data-reveal>
+                <h2 class="home-section-title" id="toolsTitle">Four tools, one place</h2>
+                <p class="home-section-lead">Each one does a single job and remembers what you entered.</p>
             </div>
-            
-            <div class="tool-card">
-                <h3><box-icon name='file' class="tool-icon"></box-icon>PDF Combiner
-                    <span class="info-icon"><box-icon name='info-circle'></box-icon>
-                        <span class="tooltip-text">Merge multiple PDF files into one</span>
-                    </span>
-                </h3>
-                <p>Merge multiple PDF files into a single document. Perfect for combining assignments, notes, or study materials.</p>
-                <a href="pdf.html" class="btn">Combine PDFs</a>
+
+            <div class="tool-grid home-tools">
+                <a class="tool-card" href="attendance-calculator.html" data-reveal style="--i: 0">
+                    <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                    <h3>Attendance</h3>
+                    <p>Set up your weekly timetable, mark today’s classes in one tap, and see which subjects are safe or at risk.</p>
+                    <span class="go" aria-hidden="true">Track attendance →</span>
+                </a>
+
+                <a class="tool-card" href="sgpa-calc.html" data-reveal style="--i: 1">
+                    <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>
+                    <h3>SGPA</h3>
+                    <p>Pick a grade and credits for each subject to get your semester grade point average, then add it to your CGPA in one tap.</p>
+                    <span class="go" aria-hidden="true">Calculate SGPA →</span>
+                </a>
+
+                <a class="tool-card" href="cgpa-calculator.html" data-reveal style="--i: 2">
+                    <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/></svg></span>
+                    <h3>CGPA</h3>
+                    <p>Get your cumulative grade point average, the SGPA you need to hit a target, and your CGPA as a percentage.</p>
+                    <span class="go" aria-hidden="true">Calculate CGPA →</span>
+                </a>
+
+                <a class="tool-card" href="pdf.html" data-reveal style="--i: 3">
+                    <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+                    <h3>PDF Combiner</h3>
+                    <p>Merge several PDFs into one file for assignments or notes. Files are processed in your browser.</p>
+                    <span class="go" aria-hidden="true">Combine PDFs →</span>
+                </a>
             </div>
-        </div>
+        </section>
+
+        <section class="home-section" aria-labelledby="flowTitle">
+            <div class="home-section-head" data-reveal>
+                <h2 class="home-section-title" id="flowTitle">Your grades flow from one tool to the next</h2>
+                <p class="home-section-lead">Calculate a semester’s SGPA, add it to your CGPA in one tap, then see what you need next semester.</p>
+            </div>
+
+            <div class="card flow" role="img" aria-label="Example: an SGPA of 9.10 is added to your CGPA, giving 8.81. To reach a 9.00 CGPA you need 9.36 next semester.">
+                <div class="flow-node">
+                    <strong>SGPA</strong><span>This semester</span>
+                    <p class="flow-value">9.10</p>
+                </div>
+                <svg class="flow-link" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h38M34 5l8 7-8 7"/></svg>
+                <div class="flow-node">
+                    <strong>CGPA</strong><span>All semesters</span>
+                    <p class="flow-value">8.81</p>
+                </div>
+                <svg class="flow-link" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h38M34 5l8 7-8 7"/></svg>
+                <div class="flow-node">
+                    <strong>Target 9.00</strong><span>Needed next semester</span>
+                    <p class="flow-value">9.36</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-section" aria-labelledby="privacyTitle">
+            <div class="card privacy" data-reveal>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+                <div>
+                    <h2 class="section-title" id="privacyTitle">Private by design</h2>
+                    <p class="hint">No accounts and no servers. Your grades, attendance, and files stay in this browser on this device.</p>
+                </div>
+                <a class="btn btn-secondary" href="how-to-use.html">Watch the Walkthroughs</a>
+            </div>
+        </section>
     </main>
-    
-    <!-- Modern Navigation Bar -->
-    <div class="nav-container">
-        <a href="index.html" class="nav-item active">Home</a>
-        <a href="sgpa-calc.html" class="nav-item">SGPA</a>
-        <a href="cgpa-calculator.html" class="nav-item">CGPA</a>
-        <a href="attendance-calculator.html" class="nav-item">Attendance</a>
-        <a href="pdf.html" class="nav-item">PDF</a>
-    </div>
 
-    <script>
-        // Touch event handler and days calculation
-        document.addEventListener('DOMContentLoaded', function() {
-            calculateRemainingDays();
-            
-            // Add touch effects for mobile
-            const cards = document.querySelectorAll('.tool-card');
-            cards.forEach(card => {
-                card.addEventListener('touchstart', function() {
-                    this.style.transform = 'translateY(-5px)';
-                    this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
-                });
-                
-                card.addEventListener('touchend', function() {
-                    this.style.transform = '';
-                    this.style.boxShadow = '';
-                });
-            });
-            
-            // Handle active state for navigation
-            const navItems = document.querySelectorAll('.nav-item');
-            navItems.forEach(item => {
-                item.addEventListener('click', function() {
-                    navItems.forEach(i => i.classList.remove('active'));
-                    this.classList.add('active');
-                });
-            });
-            
-            // Handle info icon tooltips for all pages
-            const infoIcons = document.querySelectorAll('.info-icon');
-            
-            infoIcons.forEach(icon => {
-                // For mobile devices
-                if (window.matchMedia('(hover: none)').matches) {
-                    icon.addEventListener('touchstart', function(e) {
-                        e.preventDefault();
-                        this.classList.toggle('active');
-                    });
-                }
-            });
-            
-            // Close tooltip when tapping outside
-            document.addEventListener('touchstart', function(e) {
-                const infoIcons = document.querySelectorAll('.info-icon');
-                infoIcons.forEach(icon => {
-                    if (!icon.contains(e.target)) {
-                        icon.classList.remove('active');
-                    }
-                });
-            });
-            
-            // Mouse cursor glow effect
-            const cursorGlow = document.querySelector('.cursor-glow');
-            
-            // Track mouse movement
-            document.addEventListener('mousemove', function(e) {
-                // Update CSS variables for the cursor position
-                cursorGlow.style.setProperty('--x', e.clientX + 'px');
-                cursorGlow.style.setProperty('--y', e.clientY + 'px');
-            });
-            
-            // For mobile - use touch position
-            document.addEventListener('touchmove', function(e) {
-                if (e.touches.length > 0) {
-                    // Update CSS variables based on the first touch point
-                    cursorGlow.style.setProperty('--x', e.touches[0].clientX + 'px');
-                    cursorGlow.style.setProperty('--y', e.touches[0].clientY + 'px');
-                }
-            });
-        });
-        
-        function calculateRemainingDays() {
-            const today = new Date();
-            const endOfYear = new Date(today.getFullYear(), 11, 31); // December 31st
-            
-            // Ensure only the date part is compared (remove time component)
-            const todayDateOnly = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-            
-            const timeDifference = endOfYear.getTime() - todayDateOnly.getTime();
-            const remainingDays = Math.ceil(timeDifference / (1000 * 60 * 60 * 24)); // Convert ms to days
-
-            document.getElementById("daysRemaining").textContent = 
-                `📅 ${remainingDays} Days Left`;
-        }
-    </script>
+    <nav class="tabbar" aria-label="Tools">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="sgpa-calc.html">SGPA</a>
+        <a href="cgpa-calculator.html">CGPA</a>
+        <a href="attendance-calculator.html">Attendance</a>
+        <a href="pdf.html">PDF</a>
+    </nav>
 </body>
 </html>
